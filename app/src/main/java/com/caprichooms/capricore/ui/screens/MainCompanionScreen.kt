@@ -1,12 +1,6 @@
 package com.caprichooms.capricore.ui.screens
 
 import android.content.res.Configuration
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,7 +33,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Psychology
@@ -62,7 +56,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -78,7 +71,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.caprichooms.capricore.BuildConfig
 import com.caprichooms.capricore.R
-import com.caprichooms.capricore.ui.assets.LoadedCapriSprite
+import com.caprichooms.capricore.audio.LipSyncState
+import com.caprichooms.capricore.ui.assets.CharacterPackInventory
+import com.caprichooms.capricore.ui.avatar.CapriCharacterCanvas
+import com.caprichooms.capricore.ui.avatar.CapriRigController
 import com.caprichooms.capricore.ui.components.CapriStatusPill
 import com.caprichooms.capricore.ui.components.ChamferedHudPanel
 import com.caprichooms.capricore.ui.components.ChamferedHudShape
@@ -89,13 +85,15 @@ import com.caprichooms.capricore.ui.theme.LocalCapriPalette
 
 @Composable
 fun MainCompanionScreen(
-    sprite: LoadedCapriSprite,
+    rigController: CapriRigController,
+    inventory: CharacterPackInventory,
+    lipSyncState: LipSyncState,
     replyView: ReplyPageView,
     onStepReplyPage: (Int) -> Unit,
     onSendPreviewMessage: (String) -> Unit,
     onOpenApiVoiceSettings: () -> Unit,
     onOpenPersonaSettings: () -> Unit,
-    onOpenCharacterDebug: () -> Unit,
+    onOpenAvatarGallery: () -> Unit,
 ) {
     var draft by remember { mutableStateOf("") }
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -126,7 +124,7 @@ fun MainCompanionScreen(
             CapriTopBar(
                 onOpenApiVoiceSettings = onOpenApiVoiceSettings,
                 onOpenPersonaSettings = onOpenPersonaSettings,
-                onOpenCharacterDebug = onOpenCharacterDebug,
+                onOpenAvatarGallery = onOpenAvatarGallery,
             )
 
             if (isLandscape) {
@@ -138,7 +136,9 @@ fun MainCompanionScreen(
                     verticalAlignment = Alignment.Bottom,
                 ) {
                     AvatarStage(
-                        sprite = sprite,
+                        rigController = rigController,
+                        inventory = inventory,
+                        lipSyncState = lipSyncState,
                         modifier = Modifier
                             .weight(0.42f)
                             .fillMaxHeight(),
@@ -174,7 +174,9 @@ fun MainCompanionScreen(
                         verticalArrangement = Arrangement.Bottom,
                     ) {
                         AvatarStage(
-                            sprite = sprite,
+                            rigController = rigController,
+                            inventory = inventory,
+                            lipSyncState = lipSyncState,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f),
@@ -201,7 +203,7 @@ fun MainCompanionScreen(
 private fun CapriTopBar(
     onOpenApiVoiceSettings: () -> Unit,
     onOpenPersonaSettings: () -> Unit,
-    onOpenCharacterDebug: () -> Unit,
+    onOpenAvatarGallery: () -> Unit,
 ) {
     val palette = LocalCapriPalette.current
 
@@ -259,9 +261,9 @@ private fun CapriTopBar(
                 onClick = onOpenPersonaSettings,
             )
             HudIconAction(
-                icon = Icons.Outlined.BugReport,
-                label = "Character & Debug Status",
-                onClick = onOpenCharacterDebug,
+                icon = Icons.Outlined.AutoAwesome,
+                label = "Avatar Gallery & Rig Inspector",
+                onClick = onOpenAvatarGallery,
             )
         }
     }
@@ -298,60 +300,21 @@ private fun HudIconAction(
 
 @Composable
 private fun AvatarStage(
-    sprite: LoadedCapriSprite,
+    rigController: CapriRigController,
+    inventory: CharacterPackInventory,
+    lipSyncState: LipSyncState,
     modifier: Modifier = Modifier,
 ) {
-    val palette = LocalCapriPalette.current
-    val infiniteTransition = rememberInfiniteTransition(label = "capri-idle-breath")
-    val floatOffset by infiniteTransition.animateFloat(
-        initialValue = -4f,
-        targetValue = 4f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2800, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "capri-breath-y",
-    )
-
     Box(
         modifier = modifier,
         contentAlignment = Alignment.BottomCenter,
     ) {
-        // Soft floor glow ring matching CapriCore's transparent stage anchor
-        Box(
-            modifier = Modifier
-                .size(width = 210.dp, height = 36.dp)
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            palette.cyan.copy(alpha = 0.22f),
-                            Color.Transparent,
-                        ),
-                    ),
-                ),
+        CapriCharacterCanvas(
+            rigController = rigController,
+            inventory = inventory,
+            lipSyncState = lipSyncState,
+            modifier = Modifier.fillMaxSize(),
         )
-
-        val spriteModifier = Modifier
-            .fillMaxHeight(0.92f)
-            .graphicsLayer {
-                translationY = floatOffset
-            }
-
-        if (sprite.bitmap != null) {
-            Image(
-                bitmap = sprite.bitmap,
-                contentDescription = "Capri 2D avatar",
-                modifier = spriteModifier,
-                contentScale = ContentScale.Fit,
-            )
-        } else {
-            Image(
-                painter = painterResource(id = R.drawable.capri_fallback),
-                contentDescription = "Capri fallback avatar",
-                modifier = spriteModifier,
-                contentScale = ContentScale.Fit,
-            )
-        }
     }
 }
 

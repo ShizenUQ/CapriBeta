@@ -6,23 +6,31 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.caprichooms.capricore.ui.assets.CapriSpriteLoader
+import com.caprichooms.capricore.audio.LipSyncController
+import com.caprichooms.capricore.ui.assets.CapriCharacterRepository
+import com.caprichooms.capricore.ui.avatar.CapriRigController
 import com.caprichooms.capricore.ui.navigation.CapriRoute
 import com.caprichooms.capricore.ui.screens.ApiVoiceSettingsScreen
-import com.caprichooms.capricore.ui.screens.CharacterDebugScreen
+import com.caprichooms.capricore.ui.screens.AvatarGalleryScreen
 import com.caprichooms.capricore.ui.screens.MainCompanionScreen
 import com.caprichooms.capricore.ui.screens.PersonaSettingsScreen
 import com.caprichooms.capricore.ui.state.ReplyPager
 import com.caprichooms.capricore.ui.theme.CapriCoreTheme
 import com.caprichooms.capricore.ui.theme.CapriThemePreset
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,11 +48,35 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CapriApp() {
     val context = LocalContext.current
-    val sprite = remember(context) { CapriSpriteLoader.loadNeutralSprite(context) }
+    val scope = rememberCoroutineScope()
+
+    var inventory by remember(context) {
+        mutableStateOf(CapriCharacterRepository.loadInventory(context))
+    }
+    var importStatusMessage by remember { mutableStateOf<String?>(null) }
+
+    val rigController = remember { CapriRigController() }
+    val lipSyncController = remember { LipSyncController() }
+    val lipSyncState by lipSyncController.state.collectAsState()
+
+    DisposableEffect(lipSyncController) {
+        onDispose {
+            lipSyncController.release()
+        }
+    }
+
     val pager = remember { ReplyPager().apply { setInitialGreeting() } }
     var replyView by remember { mutableStateOf(pager.view()) }
     var themePreset by remember { mutableStateOf(CapriThemePreset.CAPRI) }
     val navController = rememberNavController()
+
+    val toggleTestLipSync = {
+        if (lipSyncState.isPlaying) {
+            lipSyncController.stop()
+        } else {
+            lipSyncController.playTestSpeechCadence()
+        }
+    }
 
     CapriCoreTheme(preset = themePreset) {
         NavHost(
@@ -53,7 +85,9 @@ fun CapriApp() {
         ) {
             composable(CapriRoute.MAIN) {
                 MainCompanionScreen(
-                    sprite = sprite,
+                    rigController = rigController,
+                    inventory = inventory,
+                    lipSyncState = lipSyncState,
                     replyView = replyView,
                     onStepReplyPage = { direction ->
                         replyView = pager.step(direction)
@@ -72,8 +106,8 @@ fun CapriApp() {
                             launchSingleTop = true
                         }
                     },
-                    onOpenCharacterDebug = {
-                        navController.navigate(CapriRoute.CHARACTER_DEBUG) {
+                    onOpenAvatarGallery = {
+                        navController.navigate(CapriRoute.AVATAR_GALLERY) {
                             launchSingleTop = true
                         }
                     },
@@ -88,11 +122,40 @@ fun CapriApp() {
                 PersonaSettingsScreen(onBack = { navController.popBackStack() })
             }
 
-            composable(CapriRoute.CHARACTER_DEBUG) {
-                CharacterDebugScreen(
-                    sprite = sprite,
+            composable(CapriRoute.AVATAR_GALLERY) {
+                AvatarGalleryScreen(
+                    rigController = rigController,
+                    inventory = inventory,
+                    lipSyncState = lipSyncState,
+                    importStatusMessage = importStatusMessage,
                     activePreset = themePreset,
                     onSelectPreset = { themePreset = it },
+                    onTestLipSyncToggle = toggleTestLipSync,
+                    onImportZipUri = { uri ->
+                        importStatusMessage = "Importing character pack..."
+                        scope.launch {
+                            val result = withContext(Dispatchers.IO) {
+                                CapriCharacterRepository.importCharacterPackZip(context, uri)
+                            }
+                            if (result.success) {
+                                inventory = withContext(Dispatchers.IO) {
+                                    CapriCharacterRepository.loadInventory(context)
+                                }
+                            }
+                            importStatusMessage = result.message
+                        }
+                    },
+                    onClearImportedPack = {
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                CapriCharacterRepository.clearImportedPack(context)
+                            }
+                            inventory = withContext(Dispatchers.IO) {
+                                CapriCharacterRepository.loadInventory(context)
+                            }
+                            importStatusMessage = "Cleared imported pack; using built-in rig/assets."
+                        }
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }
