@@ -205,7 +205,7 @@ private fun SubScreenScaffold(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.All))
+                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
             Row(
