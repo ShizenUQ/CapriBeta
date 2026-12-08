@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+.idea/
+*.iml
+
+# Imported 2D Capri sprite sheets (imported locally via scripts/import-capri-assets.sh)
+assets/characters/capri/sprites/
