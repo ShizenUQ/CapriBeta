@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "capri",
+  "kind": "art",
+  "directory": "Capri",
+  "revision": "1.0.0",
+  "rigFormat": "sprite-2d-v1",
+  "rig": "Rig/rig.json",
+  "portrait": "Portraits/neutral.webp",
+  "personality": "Personality/default.md",
+  "voiceCatalog": "voice-catalog.json"
+}

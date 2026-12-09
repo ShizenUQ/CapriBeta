@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "kind": "capri",
+  "spriteManifest": "assets/capri/sprites/v1/runtime-sprite-set.json",
+  "poseManifest": "assets/capri/sprites/poses-v2/runtime-poses.json"
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "voices": [
+    "capri-en-v1",
+    "capri-ru-v1"
+  ],
+  "models": [
+    "chatterbox-turbo",
+    "chatterbox-multilingual-v3",
+    "chatterbox-multilingual-pt-br",
+    "qwen3-tts-0.6b-base",
+    "qwen3-tts-1.7b-capri-ru",
+    "breeze-tts-2-q4-k"
+  ]
+}

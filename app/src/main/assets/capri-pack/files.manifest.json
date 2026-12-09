@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "Personality/default.md",
+      "bytes": 201,
+      "sha256": "0443bb2c0479344201981b400bd506fd57643c84501dac7cad28932f9f2cdf0d"
+    },
+    {
+      "path": "Portraits/neutral.webp",
+      "bytes": 22320,
+      "sha256": "2c9e440097c60be366a9c8d8eedb5f9b7c0b029c76d6acd5e3196f631fbd462a"
+    },
+    {
+      "path": "Rig/rig.json",
+      "bytes": 185,
+      "sha256": "2e191c0102592f6e4cef432a5872dc6b99f14fc2ed0e54446d4f00a2e3436323"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/01-signal.png",
+      "bytes": 128116,
+      "sha256": "89d417ea5612b13441ba0214d17b27fda3a67c6824999d0282a3b36528c1195d"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/02-gaze.png",
+      "bytes": 488308,
+      "sha256": "5a0b546f629a29049fc3f1849ed633e3d823940937ff23f2ad7d787a24d760c1"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/03-arrival.png",
+      "bytes": 716477,
+      "sha256": "c32578480206c9e4964b1885abbdbbfdb9247949bc8ae88864b425d52c546808"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/04-landing.png",
+      "bytes": 696372,
+      "sha256": "0695b6f496de79703e4a065031dfef17137cb462139f1b0801c93799e33300b9"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/05-greeting.png",
+      "bytes": 756059,
+      "sha256": "44f777a33823cafa022420b5b163ed6c27c07a79586559a2ed1651c108de6b51"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/06-wink.png",
+      "bytes": 499705,
+      "sha256": "9487a0abf9bce685ed5e29952ab4313ee256966fb81f819a0eeebeab1faaee0e"
+    },
+    {
+      "path": "assets/capri/intro-v1/PNG/07-ready.png",
+      "bytes": 502858,
+      "sha256": "6cc8436659c5bc7cb48efb041eb6de73522680fc32468556acc9bc9c10390c56"
+    },
+    {
+      "path": "assets/capri/intro-v1/runtime-intro.json",
+      "bytes": 2191,
+      "sha256": "b2fc67ecf2a1ce10cd836458aa94a189305f3284714b71854e800cd6adcf7614"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-ceiling-upside-down.png",
+      "bytes": 517004,
+      "sha256": "77cbc4b565fd4fc3ef90ab20ca3067d8ed9b506ccb89c1cc8badac03574f15c1"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-ceiling.png",
+      "bytes": 514379,
+      "sha256": "ba3e3c31eb1edf577ec8fe6174b7011d6ed86d5e775764b9e2da40dfde0c488d"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-crouch.png",
+      "bytes": 556508,
+      "sha256": "e202632416117d521a5d789962c4cb97172a0f72469cc426be0c127359793736"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-dock-left.png",
+      "bytes": 538913,
+      "sha256": "69032b74a7a7658f49e1694a790d15b0b1c46531783f26187d2926d4b10f58f1"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-dock-right.png",
+      "bytes": 513019,
+      "sha256": "4427d808679071effcd769fac99952fc8216b6a666c94ebc8390722f0acadc93"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-sit-edge.png",
+      "bytes": 552632,
+      "sha256": "41ccf38b260e16473e1ee8aa3cc01f964bcff8ccf526c0affa551af2d49b6557"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-sit-floor.png",
+      "bytes": 637641,
+      "sha256": "5d0cdd45630bc5ac71090bc6d8a1521225a7fd3ca7de55d9786256a6fb0ef260"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/PNG/capri-sleep.png",
+      "bytes": 467593,
+      "sha256": "2876d7939703d50ce17ac5232840ad1f466f59acbfc7afa868c6dd496cfd5e8e"
+    },
+    {
+      "path": "assets/capri/sprites/poses-v2/runtime-poses.json",
+      "bytes": 3935,
+      "sha256": "69aaab4f72952f7e01cec87af2b6b97e438a9202aa758c21a53a3674420fe56a"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-annoyed.png",
+      "bytes": 493037,
+      "sha256": "79049ebc9264b1cd761c62ac1de90882f24cdedf6bf6f3fe05723a7ef10d220c"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-attentive.png",
+      "bytes": 493011,
+      "sha256": "0cba2cb918bce2b29dddc490a04d6ce535dccdbe0496f96e0707c6cf18933740"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-blink_closed.png",
+      "bytes": 489612,
+      "sha256": "d339c26dcc95d32e82821f6f7dc1749e8dd51092c539774a49a9f29837b19153"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-blink_half.png",
+      "bytes": 491004,
+      "sha256": "98ac749de1edad5c7f4ed301dc6e0e9078343057cf7568386a01ba29d338046b"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-concerned.png",
+      "bytes": 493014,
+      "sha256": "b9a05220ac51970ee6fbb4e61e11a58a1a7e4e3f5c52cebad9530ccdae9e0bd1"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-embarrassed.png",
+      "bytes": 492787,
+      "sha256": "02ed26fe1488abdc6378bab591db5c899fbaa694d008c29581c14542113da797"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-excited.png",
+      "bytes": 493123,
+      "sha256": "ce3e264f1376b49f2ad0584b6c187bdf53f61b958d9bf09f67b4180c2c669e4e"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-flirty.png",
+      "bytes": 492792,
+      "sha256": "df9afa3ad6f385ad1a2fb3cb02aaf375634bf8952ce971b05cabb6ef816fb209"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-focused.png",
+      "bytes": 493158,
+      "sha256": "5c81445b3bc7f8dd807f2911ea227ba871b13156272448cf987f83ef74955810"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-happy.png",
+      "bytes": 493079,
+      "sha256": "14a322cce59d4721662084fea1953355c28f2d1ab41ce03ae228aa9ee5fbd2a7"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-laughing.png",
+      "bytes": 490196,
+      "sha256": "12b82a6d8c0e74a601b81dd85820f83406181dc044f2ddeca5cb7686fffc48d3"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-look_down.png",
+      "bytes": 493011,
+      "sha256": "1eec4aabce6da1922cdb03d151e86407574cfbb2d8a1f333bf15f5ad83c489e5"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-look_left.png",
+      "bytes": 493034,
+      "sha256": "e84644676fb671ff5365a3971fee6ab1cc28a44411c4349ad3fc08e0ee3e1d8e"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-look_right.png",
+      "bytes": 492819,
+      "sha256": "8f5528922cecde87dd6398d2425ea4a8ab2e87b3cb64ead31ca9dc7fad6c6671"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-look_up.png",
+      "bytes": 492686,
+      "sha256": "ee843771085b46e0d5aa93cbb20191ac8a76cf2d7d478e792a372e06883aecec"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-mouth_round.png",
+      "bytes": 493209,
+      "sha256": "79c5920c2c4530595eca0df75cdd618ba7192eb262a1dc0f98eb2e427b7611a2"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-mouth_small.png",
+      "bytes": 493120,
+      "sha256": "39d2915e39014e5135d9d80a4f3a209106ad42d5e4e42235e35e1fb78eb773f3"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-mouth_wide.png",
+      "bytes": 493397,
+      "sha256": "fd90fd891659284de26da4509a70078360210585b9ce1706998efc02a25e7be7"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-relaxed.png",
+      "bytes": 493457,
+      "sha256": "b93f6a9b81f2c41319e1b9830ef5eef8d18d9d2970a26b0425c8590f717fbef1"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-sad.png",
+      "bytes": 492818,
+      "sha256": "d9b22e4c3e6c48ed4000a1fa87deb1907e75040ac3a35269c1cb057ba4b3bc21"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-skeptical.png",
+      "bytes": 492555,
+      "sha256": "2a0d88db2ec373fc162a729db495429326cd1da8c2a3e091b562aadeb1575a08"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-sleepy.png",
+      "bytes": 489248,
+      "sha256": "71efc4fce4b8bf7867fb8ab4024de7750467e3c2b0f634bb5891c87f66a2e187"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-smirk.png",
+      "bytes": 493029,
+      "sha256": "f720b51380a5046218d237b60addcee769c817adfd48c24f1b665c5c8750f10d"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-surprised.png",
+      "bytes": 493397,
+      "sha256": "6bb8fe602098a70b45da773c81f4c9885ec0d4c8e0d522044bca80a2e3f35a50"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-surprised_closed.png",
+      "bytes": 489574,
+      "sha256": "5b37fca095942dd63f62f4693d51561aa76448a8838ed48096995ba567ca2b14"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-thinking.png",
+      "bytes": 492678,
+      "sha256": "ca728da882c7cb8a74d8106a2029799f9c3009c1775af2f37530fcd8fdec85d9"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-wink_closed.png",
+      "bytes": 491233,
+      "sha256": "5c5fb32de6bc938344c5a73c5831bec087945a37922657bc9b256a0a0602587e"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-idle-wink_half.png",
+      "bytes": 491868,
+      "sha256": "af912b20577c47a00b5a16e4b7282a085e3740c1b65d74ec675dfe1544b131fb"
+    },
+    {
+      "path": "assets/capri/sprites/v1/capri-neutral.png",
+      "bytes": 502858,
+      "sha256": "6cc8436659c5bc7cb48efb041eb6de73522680fc32468556acc9bc9c10390c56"
+    },
+    {
+      "path": "assets/capri/sprites/v1/runtime-sprite-set.json",
+      "bytes": 19541,
+      "sha256": "8d6d27afb905335bbbb83e41f1ee8110baab1ec0488103a7c2021b1a99948ce2"
+    },
+    {
+      "path": "assets/default/capri-blink-eyes.png",
+      "bytes": 30922,
+      "sha256": "db9aa8ea43d59d88b170c5cac2c13597bcecbb8edf44328df2ef9172c5f6ddb7"
+    },
+    {
+      "path": "assets/default/capri-blink-pose.png",
+      "bytes": 487851,
+      "sha256": "c336efba5631c1bbfb3a97f1538e8eeb231906601311db8c09cf740e460662f0"
+    },
+    {
+      "path": "assets/default/capri-face-gestures.json",
+      "bytes": 9921,
+      "sha256": "d04af40069e8878076d08f9d05818dc12bb27284860e655cb65a3d07c249cfd6"
+    },
+    {
+      "path": "assets/default/capri-face-gestures.png",
+      "bytes": 3189942,
+      "sha256": "97fa357f48c147c04de20215fa2f104968dee970f26c2ef5225010fae1f6ef01"
+    },
+    {
+      "path": "assets/default/capri-face-poses.json",
+      "bytes": 553,
+      "sha256": "bf97a31f30c872982b81c0c98530a7a5d86649ef969cc6b5d80f37e5cdd25739"
+    },
+    {
+      "path": "assets/default/capri-face-poses.png",
+      "bytes": 216997,
+      "sha256": "1667eb77cfce0eca479dcda24db551cfdddd9be19425fd7ed09d13424b89ba5e"
+    },
+    {
+      "path": "assets/default/capri-headpat.png",
+      "bytes": 43567,
+      "sha256": "83ac66cb66db36de12856b435af0baa19d0c4aefb56fe252a7714bd94765218b"
+    },
+    {
+      "path": "assets/default/capri-music-v1/01-eighth-cyan.png",
+      "bytes": 23200,
+      "sha256": "6427b4c2e40b24a47031d4f9e504e520c81bab43a3cdc12fe865ab9c9090b32c"
+    },
+    {
+      "path": "assets/default/capri-music-v1/02-beamed-lime.png",
+      "bytes": 30665,
+      "sha256": "ccf3909a17c998aeb99203789e4bb8e1ad3093f7e8a4d07fc06822076eb59760"
+    },
+    {
+      "path": "assets/default/capri-music-v1/03-quarter-pink.png",
+      "bytes": 16582,
+      "sha256": "34fca2e4a0db46b22b00c73d6f1f889d739d5c6f233071b9ceb3ac985d308fc0"
+    },
+    {
+      "path": "assets/default/capri-music-v1/04-sixteenth-violet.png",
+      "bytes": 23602,
+      "sha256": "8d6426bbe157e06572721f7d46de79998233c9c78f35e06f842c88da449133c1"
+    },
+    {
+      "path": "assets/default/capri-music-v1/capri-music-floor.png",
+      "bytes": 589924,
+      "sha256": "29035bfd6bf267cb0454c3df8b25533bf6c0b7813bf262c5eb986d455cd86869"
+    },
+    {
+      "path": "assets/default/capri-music-v1/capri-music-window.png",
+      "bytes": 561379,
+      "sha256": "eeb321c2392b5842fc70d96773dc0166599e9c0f0a5b323d9515edcdfa83ec08"
+    },
+    {
+      "path": "assets/default/capri-music-v1/runtime-music.json",
+      "bytes": 2294,
+      "sha256": "40bd17ed31d20112ae1edf784df31a3c4b1e35c1a67f57a536771e0a35da40ff"
+    },
+    {
+      "path": "assets/default/capri-wave.webp",
+      "bytes": 13690366,
+      "sha256": "6872be4b18c62580b55cdaa09efb19ea9df5e69d736eac559be794bae0043ca6"
+    },
+    {
+      "path": "assets/default/hanging-cels/geometry.json",
+      "bytes": 360,
+      "sha256": "21d03900183561f9db0ea5bf422b460697204e91093db37784f9b14ca328d9c3"
+    },
+    {
+      "path": "assets/default/hanging-cels/hang-catch-breakdowns.webp",
+      "bytes": 579126,
+      "sha256": "7d8c9ba43f4fff5ed76c4c59f3d634fde634db124282e58e0a683a8d3a41d564"
+    },
+    {
+      "path": "assets/default/hanging-cels/hang-catch.webp",
+      "bytes": 573728,
+      "sha256": "9158558ef063365b10426343862e1541709880f1b22309e7ffab4c8f8291d9f2"
+    },
+    {
+      "path": "assets/default/hanging-cels/hang-pullup-breakdowns.webp",
+      "bytes": 578690,
+      "sha256": "e00a6586e843d16e769301907ccf6fc5b09cac58a17912f7a092ac5f2ea07f25"
+    },
+    {
+      "path": "assets/default/hanging-cels/hang-pullup.webp",
+      "bytes": 578874,
+      "sha256": "22f318859f6d5eca8541138c3b48f65b594651ec7f677032c32bb3c8c2deb8c1"
+    },
+    {
+      "path": "assets/default/hanging-cels/hang-wrist-scan.webp",
+      "bytes": 165144,
+      "sha256": "7f7d7ec1839875d288f633024b6cecf9ad5a22252f07ed18c0321bc543b69b9e"
+    },
+    {
+      "path": "assets/default/hanging-cels/ledge-keytar-breakdowns.webp",
+      "bytes": 689098,
+      "sha256": "42d9eeadf7da65fa2d1286cd3cd016398e272852abe7dbfd0c6c256e7765cdda"
+    },
+    {
+      "path": "assets/default/hanging-cels/ledge-keytar.webp",
+      "bytes": 675316,
+      "sha256": "35829fb4ef22cbf9e84d1cafe01424ab6b7249b8f8ea2fe89b2e611745d05d5a"
+    },
+    {
+      "path": "assets/default/music-grip-plates/pose-ceiling.png",
+      "bytes": 448821,
+      "sha256": "dbd9a0aaa274b88b897105f562af9a7c63f51948c8ea55461419b243d7cb3539"
+    },
+    {
+      "path": "assets/default/music-grip-plates/pose-dock-left.png",
+      "bytes": 542470,
+      "sha256": "811a31ca097bf77c11e8816ce8f53acf269a57c5f44b714c5764c313daf7e9c3"
+    },
+    {
+      "path": "assets/default/music-grip-plates/pose-dock-right.png",
+      "bytes": 514883,
+      "sha256": "27fd145dbe352f50150cca67e29dc9befb6a36292fb8b3bec2895db8e9bfaa2e"
+    },
+    {
+      "path": "pack.json",
+      "bytes": 285,
+      "sha256": "113e71afcde3287369e7416adc5f1591f375eba5109d7c8ba2345e0322ccf157"
+    },
+    {
+      "path": "voice-catalog.json",
+      "bytes": 277,
+      "sha256": "7cdbd41132d0cfa29838da35a17bc633ff5c5fd3578bb58342dfbeafd2bbe93c"
+    }
+  ]
+}
